@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Projects Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main class="page-shell admin-shell">
+    <p class="public-view-link"><a href="/" target="_blank" rel="noopener noreferrer">Open public view ↗</a></p>
+    <section class="intro admin-intro">
+      <p class="eyebrow">Private workspace</p>
+      <h1>Project admin.</h1>
+      <p class="intro-copy">Add a project and choose a difficulty tag to place it in the right section.</p>
+    </section>
+    <section id="login-panel" class="panel login-panel">
+      <h2>Sign in</h2>
+      <form id="login-form" class="stack-form">
+        <label for="password">Admin password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+    <section id="admin-panel" class="admin-content" hidden>
+      <div class="admin-toolbar">
+        <h2>Your projects</h2>
+        <button id="logout-button" class="button button-secondary" type="button">Sign out</button>
+      </div>
+      <form id="project-form" class="panel stack-form">
+        <h3>Add a project</h3>
+        <label for="title">Project title <strong>(shown in bold)</strong></label>
+        <input id="title" name="title" maxlength="120" placeholder="A little weather app" required>
+        <label for="project-url">Live URL</label>
+        <input id="project-url" name="url" type="url" placeholder="https://example.com" required>
+        <label for="tag">Difficulty tag</label>
+        <input id="tag" name="tag" list="tag-options" placeholder="basic, medium, hardcore" required>
+        <datalist id="tag-options">
+          <option value="basic"></option>
+          <option value="medium"></option>
+          <option value="hardcore"></option>
+        </datalist>
+        <button class="button" type="submit">Add project</button>
+        <p id="save-message" class="message" role="status"></p>
+      </form>
+      <div id="admin-project-list" class="admin-project-list"></div>
+    </section>
+  </main>
+</body>
+</html>

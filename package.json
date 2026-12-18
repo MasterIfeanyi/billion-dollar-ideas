@@ -1,0 +1,9 @@
+{
+  "name": "projects-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small private admin and public project tracker.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
