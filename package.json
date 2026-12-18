@@ -4,6 +4,12 @@
   "private": true,
   "description": "A small private admin and public project tracker.",
   "scripts": {
-    "start": "node server.js"
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.5.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^23.0.0"
   }
 }

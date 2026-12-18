@@ -1,23 +1,20 @@
 # Projects Tracker
 
-A small Node.js website for sharing a public list of projects and managing it from a password-protected admin page. Project records live in `projects.json`.
+The public website is in `public/`. Its API runs as a Netlify Function, and project records are stored in a site-wide Netlify Blobs store.
 
-## Run it
+## Configure Netlify
 
-1. Install Node.js if it is not already installed.
-2. Open a terminal in this folder.
-3. Set an admin password for the current terminal session:
+1. Push this folder to a Git repository and import that repository as a site in Netlify. The included `netlify.toml` sets `public` as the publish directory and `netlify/functions` as the functions directory.
+2. In Netlify, open **Project configuration → Environment variables** and add:
+   - `ADMIN_PASSWORD`: your private admin password.
+   - `SESSION_SECRET`: a separate long random secret used to sign the admin login cookie.
+3. Trigger a new deploy after setting the variables. Netlify Functions can access the site-wide Blobs store automatically after deployment.
+4. Open the deployed site at `/`; sign in at `/admin`.
 
-   ```powershell
-   $env:ADMIN_PASSWORD = "choose-a-long-private-password"
-   ```
+For local development, install dependencies with `npm install`, link the folder to the Netlify site with `npx netlify link`, set `ADMIN_PASSWORD` and `SESSION_SECRET` in the terminal, then run `npm start`. `netlify dev` serves the static site and functions together.
 
-4. Start the website:
+The projects already in `projects.json` are included as the initial project list until the first admin save. After that, Netlify Blobs is the source of truth and keeps the saved list available across deploys. Add `ADMIN_PASSWORD` and `SESSION_SECRET` only in Netlify's environment settings or your local terminal; do not put them in browser files or commit them.
 
-   ```powershell
-   npm start
-   ```
+## Storage note
 
-5. Visit [http://localhost:3000](http://localhost:3000). The public project list is at `/` and the admin page is at `/admin.html`.
-
-The server keeps project changes in `projects.json`. The admin password is supplied through the environment and is never placed in browser code. The login cookie and project editor protect writes on the server. For an internet-facing deployment, run behind HTTPS and use a production hosting setup with appropriate account and session management; this small server is intended for local use or a trusted private environment.
+Netlify Blobs is a key-value store suited to this small project list. The function saves the full list as one JSON value under the `projects` key. If two admin saves happen at almost the same time, the later write replaces the earlier one.
